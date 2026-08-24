@@ -1,0 +1,83 @@
+{
+  "schema_version": "0.1.0",
+  "notes": "EXAMPLE / PLACEHOLDER DATA ONLY. Every entry in this file has status EXAMPLE_NEEDS_CLINICAL_REVIEW and MUST be verified by a qualified clinician against the cited primary source before this tool is used for anything beyond software testing. Do not treat any entry here as clinical guidance. See README.md.",
+  "entries": [
+    {
+      "id": "doxorubicin-t1",
+      "intervention_type": "drug",
+      "intervention_name": "Doxorubicin",
+      "trimester": 1,
+      "status": "EXAMPLE_NEEDS_CLINICAL_REVIEW",
+      "notes": "PLACEHOLDER TEXT. Anthracyclines are generally considered contraindicated in the first trimester due to teratogenicity risk during organogenesis. This note is illustrative only and has not been verified against the cited source.",
+      "source_citation": "ASCO Guideline, Management of Cancer During Pregnancy (Jan 2026) - EXAMPLE CITATION, section not verified",
+      "source_url_or_doi": "PLACEHOLDER - insert DOI/URL after clinical verification",
+      "last_verified_date": null
+    },
+    {
+      "id": "doxorubicin-t2",
+      "intervention_type": "drug",
+      "intervention_name": "Doxorubicin",
+      "trimester": 2,
+      "status": "EXAMPLE_NEEDS_CLINICAL_REVIEW",
+      "notes": "PLACEHOLDER TEXT. Anthracyclines are commonly cited as usable in the second/third trimester under specialist supervision. This note is illustrative only and has not been verified against the cited source.",
+      "source_citation": "ESMO 2022 Breast Cancer in Pregnancy Consensus - EXAMPLE CITATION, section not verified",
+      "source_url_or_doi": "PLACEHOLDER - insert DOI/URL after clinical verification",
+      "last_verified_date": null
+    },
+    {
+      "id": "doxorubicin-t2-alt-source",
+      "intervention_type": "drug",
+      "intervention_name": "Doxorubicin",
+      "trimester": 2,
+      "status": "EXAMPLE_NEEDS_CLINICAL_REVIEW",
+      "notes": "PLACEHOLDER TEXT. A second, deliberately-included example source for the same drug/trimester pair, to exercise the multiple-matches display path (e.g. differing emphasis between guideline bodies). Not verified.",
+      "source_citation": "NCCN Breast Cancer Guideline, pregnancy pathway - EXAMPLE CITATION, section not verified",
+      "source_url_or_doi": "PLACEHOLDER - insert DOI/URL after clinical verification",
+      "last_verified_date": null
+    },
+    {
+      "id": "mri-no-contrast-t1",
+      "intervention_type": "imaging",
+      "intervention_name": "MRI (no contrast)",
+      "trimester": 1,
+      "status": "EXAMPLE_NEEDS_CLINICAL_REVIEW",
+      "notes": "PLACEHOLDER TEXT. Non-contrast MRI is often cited as an option without ionising radiation exposure. This note is illustrative only and has not been verified against the cited source.",
+      "source_citation": "ESGO/INCIP Guidelines for gynaecological cancers in pregnancy (2025) - EXAMPLE CITATION, section not verified",
+      "source_url_or_doi": "PLACEHOLDER - insert DOI/URL after clinical verification",
+      "last_verified_date": null
+    },
+    {
+      "id": "mammography-t1",
+      "intervention_type": "imaging",
+      "intervention_name": "Mammography (with abdominal shielding)",
+      "trimester": 1,
+      "status": "EXAMPLE_NEEDS_CLINICAL_REVIEW",
+      "notes": "PLACEHOLDER TEXT. Frequently cited as usable with shielding, though sensitivity may be reduced by pregnancy-related tissue density. This note is illustrative only and has not been verified against the cited source.",
+      "source_citation": "NCCN Breast Cancer Guideline, pregnancy pathway - EXAMPLE CITATION, section not verified",
+      "source_url_or_doi": "PLACEHOLDER - insert DOI/URL after clinical verification",
+      "last_verified_date": null
+    },
+    {
+      "id": "radiotherapy-t1-t2",
+      "intervention_type": "radiotherapy",
+      "intervention_name": "External beam radiotherapy (breast/chest wall)",
+      "trimester": 1,
+      "status": "EXAMPLE_NEEDS_CLINICAL_REVIEW",
+      "notes": "PLACEHOLDER TEXT. Radiotherapy during pregnancy is commonly cited as deferred until after delivery outside of exceptional circumstances. This note is illustrative only and has not been verified against the cited source.",
+      "source_citation": "ASCO Guideline, Management of Cancer During Pregnancy (Jan 2026) - EXAMPLE CITATION, section not verified",
+      "source_url_or_doi": "PLACEHOLDER - insert DOI/URL after clinical verification",
+      "last_verified_date": null
+    },
+    {
+      "id": "breast-conserving-surgery-t2",
+      "intervention_type": "surgery",
+      "intervention_name": "Breast-conserving surgery",
+      "trimester": 2,
+      "status": "EXAMPLE_NEEDS_CLINICAL_REVIEW",
+      "notes": "PLACEHOLDER TEXT. Surgery is frequently cited as generally considered feasible in the second/third trimester with standard anaesthetic precautions. This note is illustrative only and has not been verified against the cited source.",
+      "source_citation": "ESMO 2022 Breast Cancer in Pregnancy Consensus - EXAMPLE CITATION, section not verified",
+      "source_url_or_doi": "PLACEHOLDER - insert DOI/URL after clinical verification",
+      "last_verified_date": null
+    }
+  ]
+}

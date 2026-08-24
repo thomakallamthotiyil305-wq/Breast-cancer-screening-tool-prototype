@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Breast Cancer in Pregnancy Trimester Safety Checker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="disclaimer-banner" role="alert">
+    Research prototype only. Not a substitute for MDT discussion, INCIP/ABCIP consultation,
+    or clinical judgement. Does not store patient data.
+  </div>
+
+  <main>
+    <header>
+      <h1>Breast Cancer in Pregnancy<br>Trimester Safety Checker</h1>
+      <p class="subtitle">
+        Look up structured, citation-linked safety status for a drug, imaging modality, or
+        treatment type at a given stage of pregnancy. This tool answers one question only:
+        <em>is X safe / caution / contraindicated / insufficiently documented at trimester Y</em>.
+        It does not diagnose, stage, or recommend a treatment plan.
+      </p>
+    </header>
+
+    <section class="search-panel" aria-label="Search">
+      <div class="field">
+        <label for="intervention_type">Intervention type</label>
+        <select id="intervention_type">
+          <option value="">Select type&hellip;</option>
+          {% for t in intervention_types %}
+          <option value="{{ t }}">{{ t | capitalize }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="intervention_name">Intervention</label>
+        <select id="intervention_name" disabled>
+          <option value="">Select intervention type first&hellip;</option>
+        </select>
+      </div>
+
+      <div class="field trimester-field">
+        <label for="stage_mode">Pregnancy stage, entered as</label>
+        <div class="stage-toggle">
+          <label><input type="radio" name="stage_mode" value="trimester" checked> Trimester</label>
+          <label><input type="radio" name="stage_mode" value="week"> Gestational week</label>
+        </div>
+
+        <div id="trimester_input">
+          <select id="trimester">
+            <option value="">Select trimester&hellip;</option>
+            <option value="1">Trimester 1 (weeks 1&ndash;13)</option>
+            <option value="2">Trimester 2 (weeks 14&ndash;27)</option>
+            <option value="3">Trimester 3 (weeks 28&ndash;42)</option>
+          </select>
+        </div>
+
+        <div id="week_input" hidden>
+          <input type="number" id="gestational_week" min="1" max="42" placeholder="e.g. 22">
+          <p id="derived_trimester" class="derived-note"></p>
+        </div>
+      </div>
+
+      <button id="search_btn" disabled>Check safety status</button>
+    </section>
+
+    <section id="result_area" aria-live="polite"></section>
+
+    <footer>
+      <p>
+        Knowledge base version: <span id="kb_version"></span>.
+        Every entry is either sourced and citation-linked, or absent &mdash; absence is shown as
+        &ldquo;insufficient guidance,&rdquo; never as a guess.
+      </p>
+    </footer>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
