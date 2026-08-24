@@ -23,6 +23,11 @@ changes (a field added/removed/renamed), and note the migration here.
 ## [Unreleased]
 
 ### Software
+- Added `gunicorn` and a Render Blueprint (`render.yaml`) for public
+  deployment; `debug` mode defaults off and stays off in production
+  (`FLASK_DEBUG=0` pinned in the Blueprint). Verified locally that gunicorn
+  serves the app, static assets, and all API routes identically to the dev
+  server before this was pushed.
 - Initial prototype build: Flask app, deterministic lookup function,
   gestational-week-to-trimester mapping (ACOG convention), single search
   screen with non-dismissable disclaimer banner, unit tests for the lookup

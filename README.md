@@ -11,11 +11,9 @@ It does **not** diagnose, does **not** recommend a treatment plan, and does
 structured data lookup against [`data/knowledge_base.json`](data/knowledge_base.json),
 never from a generated sentence.
 
-This tool is scoped deliberately narrowly. See
-[`Cancer_in_Pregnancy_Prototype_Feasibility.docx`](../Cancer_in_Pregnancy_Prototype_Feasibility.docx)
-for the full feasibility assessment this build follows. In short: one cancer
-type (breast), one question type, no machine learning, no free text, no
-patient data.
+This tool is scoped deliberately narrowly, following a feasibility
+assessment not included in this repo. In short: one cancer type (breast),
+one question type, no machine learning, no free text, no patient data.
 
 ## ⚠️ Current status: the knowledge base is entirely placeholder data
 
@@ -49,6 +47,34 @@ python app.py
 ```
 
 Then open `http://localhost:5050`.
+
+## Deploying to Render
+
+The repo includes a [`render.yaml`](render.yaml) Blueprint, so Render can
+configure the whole service from the repo itself:
+
+1. Push this repo to GitHub (already done if you're reading this on GitHub).
+2. In the Render dashboard: **New +** → **Blueprint** → connect this
+   GitHub repo. Render will read `render.yaml` and propose a single free
+   web service (`breast-cancer-pregnancy-checker`) with the build/start
+   commands and `FLASK_DEBUG=0` already set. Click **Apply**.
+3. First deploy takes a few minutes (installing Flask + gunicorn). After
+   that, Render redeploys automatically on every push to `main`.
+
+If you'd rather configure it by hand instead of via the Blueprint: **New +**
+→ **Web Service** → connect the repo → Build command `pip install -r
+requirements.txt` → Start command `gunicorn app:app --bind 0.0.0.0:$PORT`.
+
+**Before you deploy, know what this means:** a Render web service is
+reachable by anyone with the URL — there's no login. That's consistent with
+this tool's design (no accounts, no patient data entry, nothing to protect
+behind auth), but it does mean the knowledge base's placeholder/
+`EXAMPLE_NEEDS_CLINICAL_REVIEW` status becomes publicly visible rather than
+just local-only. The in-app disclaimer banner and the placeholder-data flag
+on every result card are the safeguards here — don't remove or soften
+either when deploying. On Render's free plan the service also spins down
+after 15 minutes idle, so the first request after a quiet period takes
+~30–50s to wake it back up; that's expected, not a bug.
 
 ## Running the tests
 
